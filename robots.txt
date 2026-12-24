@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://itazurabeya.github.io/meimon-builder/sitemap.xml

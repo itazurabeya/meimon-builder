@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>名門ビルダー｜廃校から日本一へ！放置型学校経営ゲーム</title>
+<meta name="description" content="名門ビルダーは、廃校寸前の学校を日本一の名門校に育てる放置型の学校経営ゲームです。東大合格者もプロ選手も出せる学校をめざします。現在開発中。詳しい情報と配信日は公式LINEでお知らせします。">
+<link rel="canonical" href="https://itazurabeya.github.io/meimon-builder/">
+<meta property="og:type" content="website"><meta property="og:locale" content="ja_JP"><meta property="og:site_name" content="名門ビルダー">
+<meta property="og:title" content="名門ビルダー｜廃校から日本一へ！放置型学校経営ゲーム">
+<meta property="og:description" content="廃校寸前の学校を、日本一の名門校へ。開発中です。">
+<meta property="og:url" content="https://itazurabeya.github.io/meimon-builder/"><meta property="og:image" content="https://itazurabeya.github.io/meimon-builder/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#10231b">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"名門ビルダー","description":"廃校から日本一へ！放置型学校経営ゲーム","genre":["シミュレーション","放置ゲーム"],"gamePlatform":"iOS","inLanguage":"ja","url":"https://itazurabeya.github.io/meimon-builder/","image":"https://itazurabeya.github.io/meimon-builder/img/og.jpg"}</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23d6332c'/><path d='M6 25V14l10-7 10 7v11z' fill='%23fff'/><circle cx='16' cy='15' r='3.4' fill='%23d6332c'/><path d='M13.5 25v-5h5v5z' fill='%231d54a6'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@800&display=swap">
+<style>
+:root{--ink:#10231b;--red:#d6332c;--blue:#1d54a6;--sky:#a8dcf6;--turf:#2f9e4f;--amber:#ffd257;--disp:"LINE Seed JP","Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;--pad:clamp(18px,5vw,72px)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);background:var(--ink);font:400 16px/1.8 "Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;word-break:auto-phrase;padding-bottom:calc(92px + env(safe-area-inset-bottom))}html{background:var(--ink)}
+h1,h2,h3,p,ol,figure{margin:0}
+h1,h2,h3,.kick,.line{font-family:var(--disp);font-weight:800;line-height:1.3}
+h2{font-size:clamp(31px,8.4vw,64px);text-wrap:balance}
+img{display:block}
+.w{max-width:1160px;margin:auto}
+
+/* 最初の画面：廃校と名門校の比較（動きなし） */
+.hero{background:var(--ink);color:#fff;min-height:100svh;display:grid;grid-template-rows:auto 1fr}
+.ttl{padding:calc(env(safe-area-inset-top) + clamp(20px,3.4svh,40px)) 14px clamp(14px,2.2svh,26px);text-align:center}
+.ttl .kick{font-size:clamp(19px,5.4vw,34px);color:var(--amber)}
+.ttl h1{font-size:clamp(46px,14.6vw,116px);letter-spacing:-.045em;line-height:1.14;white-space:nowrap}
+.ttl p:last-child{font-weight:700;font-size:clamp(15px,4vw,22px);line-height:1.5}
+.vs{position:relative;display:grid;grid-template-rows:1fr 1fr;gap:6px;background:#fff;padding-top:6px}
+.vs figure{position:relative;min-height:240px;overflow:hidden}
+.vs img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vs .go{position:absolute;z-index:1;left:50%;top:50%;translate:-50% calc(-50% + 3px);width:58px;height:58px;border-radius:50%;background:var(--amber);border:5px solid #fff;display:grid;place-items:center}
+
+.about{background:#fff;padding:clamp(64px,11vw,128px) var(--pad) clamp(56px,9vw,104px)}
+.about h2{max-width:13em}
+.about .sub{margin-top:14px;max-width:32em;font-size:17px}
+.tiles{display:grid;gap:14px;margin-top:36px}
+.tile{position:relative;border-radius:26px;padding:24px 24px 26px;min-height:216px;display:grid;align-content:end;overflow:hidden}
+.tile h3{font-size:23px;white-space:nowrap;margin-bottom:6px}
+.tile div{position:relative;z-index:1;max-width:58%}
+.tile p{line-height:1.7}
+.tile img{position:absolute;right:-46px;bottom:-84px;height:318px;width:auto}
+.t1{background:var(--sky)}.t2{background:var(--amber)}.t3{background:var(--turf);color:#fff}.t3{background:#1d7a3b}
+
+/* 垂れ幕 */
+.goals{background:#e6ebee;color:var(--ink);padding:clamp(60px,10vw,116px) var(--pad) 0;overflow:hidden}
+.goals .w{display:grid;gap:12px;justify-items:center;text-align:center}
+.goals .sub{margin-top:4px;max-width:28em;font-size:17px}
+.flags{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,4vw,56px);width:100%;max-width:640px;margin-top:22px}
+.flag{position:relative;height:clamp(470px,128vw,680px);color:#fff;display:flex;justify-content:center;align-items:flex-start;padding-top:36px}
+.flag::before{content:"";position:absolute;inset:0 0 70px;z-index:0;background:var(--c);border-top:9px solid var(--ink)}
+.flag b{position:relative;text-align:start;writing-mode:vertical-rl;font:800 clamp(42px,12.4vw,74px)/1 var(--disp);letter-spacing:.02em;white-space:nowrap}
+.flag img{position:absolute;bottom:-26px;left:50%;translate:-50% 0;height:clamp(230px,62vw,330px);width:auto}
+.f1{--c:var(--red)}.f2{--c:var(--blue)}
+
+/* スコアボード：実際のゲームの学校ランク */
+.rank{background:#14191b;color:#fff;padding:clamp(64px,10vw,120px) var(--pad)}
+.rank .w{display:grid;gap:34px}
+.rank ol{list-style:none;padding:0;display:grid}
+.rank li{font-family:var(--disp);font-weight:800;line-height:1.35;padding:11px 0;border-bottom:2px solid #343c3f;color:#98a5a9;font-size:calc(17px + var(--i)*1.5px)}
+.rank li:last-child{color:var(--amber);font-size:clamp(33px,9.3vw,76px);border:0;padding-top:16px;letter-spacing:-.03em}
+.rank li:first-child{color:#fff}
+
+.news{background:var(--sky);padding:clamp(64px,10vw,110px) var(--pad) 0;text-align:center;overflow:hidden}
+.news p{margin:14px auto 0;max-width:27em;font-size:17px}
+ul.perks{list-style:none;padding:0;margin:30px auto 0;max-width:1000px;display:grid;gap:12px;text-align:left}
+.perks li{background:#fff;border-radius:22px;padding:18px 22px 20px}
+.perks h3{font-size:22px;margin-bottom:4px}.perks li p{margin:0;font-size:16px;line-height:1.7}
+.kids{display:flex;justify-content:center;margin:10px -40px -30px}
+.kids img{height:clamp(220px,58vw,360px);width:auto;margin:0 -7.5vw}
+footer{background:var(--ink);color:#d3ded8;padding:26px var(--pad);font-size:14px;text-align:center}
+.bar{position:fixed;z-index:5;left:0;right:0;bottom:0;padding:0 16px calc(16px + env(safe-area-inset-bottom));display:grid;justify-items:center;pointer-events:none}
+.line{pointer-events:auto;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:420px;min-height:62px;border-radius:31px;background:#06c755;color:#04210f;font-size:18px;text-decoration:none;border:3px solid #fff}
+.line span{text-align:center;line-height:1.35}.line small{display:block;font:700 13px/1.4 "Hiragino Sans","Noto Sans JP",sans-serif}
+.line.soon{background:#fff;border-color:var(--ink)}
+a.line:hover{background:#2bd670}a.line:active{transform:translateY(2px)}.line:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
+@media(min-width:800px){
+ .vs{grid-template:1fr/1fr 1fr}.vs .go{translate:-50% -50%;width:84px;height:84px}.vs .go svg{rotate:-90deg;width:38px;height:38px}
+ ul.perks{grid-template-columns:1fr 1fr;max-width:820px}
+ .tiles{grid-template-columns:1.25fr 1fr 1fr}.tile{min-height:470px;align-content:start}.tile div{max-width:none}.tile img{right:50%;translate:50% 0;bottom:-70px;height:400px}
+ .goals .w{grid-template-columns:1fr 1fr;text-align:left;justify-items:start;align-items:center;column-gap:40px}.goals .tx{display:grid;gap:14px}.flags{margin-top:0}
+ .rank .w{grid-template-columns:1fr 1.5fr;align-items:start}
+ .kids img{margin:0 -44px}
+}
+</style>
+</head>
+<body>
+<main>
+<section class="hero">
+  <div class="ttl"><p class="kick">廃校から日本一へ！</p><h1>名門ビルダー</h1><p>放置型学校経営ゲーム</p></div>
+  <div class="vs">
+    <figure class="be"><img src="img/wide_haikou.webp" width="2000" height="1250" fetchpriority="high" alt="苔むした木造校舎と、荒れた校庭にわずかな生徒しかいない廃校寸前の学校"></figure>
+    <figure class="af"><img src="img/wide_meimon.webp" width="2000" height="1250" alt="時計塔の校舎、野球場、体育館がそろい、大勢の生徒がいる名門校"></figure>
+    <span class="go" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#10231b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4v19M5 15l9 9 9-9"/></svg></span>
+  </div>
+</section>
+
+<section class="about"><div class="w">
+  <h2>生徒3人の学校を、あなたが立て直す。</h2>
+  <p class="sub">校長になって先生と生徒を集め、校舎を建て増しします。操作は簡単で、すきま時間に進められます。</p>
+  <div class="tiles">
+    <div class="tile t1"><div><h3>先生をスカウト</h3><p>良い先生や特待生を迎えるほど、学校は強くなります。</p></div><img src="img/kid_wave.webp" width="640" height="800" loading="lazy" alt=""></div>
+    <div class="tile t2"><div><h3>放置で育つ</h3><p>アプリを閉じている間も、学校はどんどん成長します。</p></div><img src="img/kid_principal.webp" width="640" height="800" loading="lazy" alt=""></div>
+    <div class="tile t3"><div><h3>卒業生が味方に</h3><p>巣立った生徒の寄付が、次の学校づくりを助けます。</p></div><img src="img/kid_boy.webp" width="640" height="800" loading="lazy" alt=""></div>
+  </div>
+</div></section>
+
+<section class="goals"><div class="w">
+  <div class="tx"><h2>勉強も部活も、日本一へ。</h2><p class="sub">東大合格者も、プロ選手も。ひとつの学校から両方出せます。</p></div>
+  <div class="flags">
+    <div class="flag f1"><b>全国優勝</b><img src="img/kid_baseball.webp" width="640" height="800" loading="lazy" alt="バットを構える野球部員"></div>
+    <div class="flag f2"><b>難関合格</b><img src="img/kid_cheer.webp" width="640" height="800" loading="lazy" alt="両手を上げて喜ぶ生徒"></div>
+  </div>
+</div></section>
+
+<section class="rank"><div class="w">
+  <h2>無名校から、日本の頂点へ。</h2>
+  <ol><li style="--i:0">無名の小さな高校</li><li style="--i:1">地域の高校</li><li style="--i:2">地域の人気校</li><li style="--i:3">県内有数の名門</li><li style="--i:4">全国レベルの有名校</li><li style="--i:5">全国屈指の名門校</li><li>日本最高峰の高校</li></ol>
+</div></section>
+
+<section class="news"><div class="w">
+  <h2>詳しい情報と配信日は、公式LINEで。</h2>
+  <ul class="perks">
+    <li><h3>ゲームの詳しい情報</h3><p>先生や部活、受験のしくみなど、遊び方をくわしく紹介します。</p></li>
+    <li><h3>配信日のお知らせ</h3><p>遊べる日が決まったら、LINEに届きます。</p></li>
+  </ul>
+  <div class="kids"><img src="img/kid_soccer.webp" width="640" height="800" loading="lazy" alt=""><img src="img/kid_cheer.webp" width="640" height="800" loading="lazy" alt=""><img src="img/kid_baseball.webp" width="640" height="800" loading="lazy" alt=""></div>
+</div></section>
+</main>
+<footer>名門ビルダー　画面と内容は開発中のもので、変わることがあります。</footer>
+<div class="bar"><p class="line soon"><span>公式LINEは準備中です<small>詳しい情報と配信日をお知らせします</small></span></p></div>
+</body>
+</html>
