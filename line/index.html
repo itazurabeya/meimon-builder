@@ -21,32 +21,33 @@ main{max-width:480px;margin:auto;min-height:100svh;padding:24px 22px;display:gri
 h1,p{margin:0}h1{font-weight:900;font-size:clamp(33px,10vw,46px);line-height:1.25;letter-spacing:-.03em}
 .go{display:grid;place-items:center;min-height:76px;margin-top:26px;border-radius:38px;background:#06c755;color:#04210f;font-size:23px;font-weight:900;text-decoration:none}
 .go:active{transform:translateY(2px)}.go:focus-visible{outline:4px solid #1d54a6;outline-offset:3px}
-.no{margin-top:22px;font-size:20px;line-height:1.5}
-.up{position:absolute;right:18px;top:14px;width:92px;height:104px}
+.up{position:absolute;right:20px;top:12px;width:120px;height:190px}
+.dots{display:inline-flex;gap:7px;align-items:center;justify-content:center;width:86px;height:58px;margin-right:8px;border-radius:16px;background:#fff;vertical-align:middle}.dots i{width:11px;height:11px;border-radius:50%;background:#10231b}
+#no h1{line-height:1.6;white-space:nowrap;font-size:clamp(30px,9vw,42px)}
+@media(prefers-reduced-motion:no-preference){.up{animation:b .8s ease-in-out infinite alternate}}@keyframes b{to{transform:translate(4px,-9px)}}
 </style>
 </head>
 <body>
 <main>
   <div class="a">
-    <h1>名門ビルダー<br>事前登録</h1>
-    <a class="go" id="open" href="#">ブラウザで開く</a>
-    <div id="no" role="status" hidden>
-      <svg class="up" viewBox="0 0 92 104" fill="none" stroke="#d6332c" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 94C44 88 72 62 74 16M50 34l24-24 12 30"/></svg>
-      <p class="no">右上の「…」から<br>「ブラウザで開く」を選んでください</p>
+    <div id="tap" hidden><h1>名門ビルダー<br>事前登録</h1><a class="go" id="open" href="#">ブラウザで開く</a></div>
+    <div id="no" role="status">
+      <svg class="up" viewBox="0 0 120 190" fill="none" stroke="#d6332c" stroke-width="17" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 176C66 160 98 108 98 16M64 46l34-34 13 42"/></svg>
+      <h1><span class="dots" role="img" aria-label="点3つのボタン"><i></i><i></i><i></i></span>を押して<br>「ブラウザで開く」</h1>
     </div>
   </div>
   <div class="w"><h1>LINEに進みます</h1><a class="go" href="https://lin.ee/Q8EhZs3">公式LINEで事前登録</a></div>
 </main>
 <script>
-// アプリの外のブラウザで、このページを開き直す。アプリ側に止められたときだけ手順を出す
-document.getElementById('open').onclick = (e) => {
-  e.preventDefault();
-  const rest = location.host + location.pathname;
-  setTimeout(() => { if (!document.hidden) document.getElementById('no').hidden = false; }, 1500);
-  location.href = /Android/i.test(navigator.userAgent)
-    ? `intent://${rest}#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;end`
-    : `x-safari-https://${rest}`;
-};
+// iPhoneのTikTokは、別アプリやSafariを開くリンクをすべて止める（実機で確認）。Androidだけボタンで試し、だめなら同じ案内を出す
+if (inApp && /Android/i.test(navigator.userAgent)) {
+  const tap = document.getElementById('tap'), no = document.getElementById('no'); tap.hidden = false; no.hidden = true;
+  document.getElementById('open').onclick = (e) => {
+    e.preventDefault();
+    setTimeout(() => { if (!document.hidden) { tap.hidden = true; no.hidden = false; } }, 1500);
+    location.href = `intent://${location.host + location.pathname}#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;end`;
+  };
+}
 </script>
 </body>
 </html>
