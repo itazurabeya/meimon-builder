@@ -16,40 +16,36 @@ if (!inApp) location.replace('https://lin.ee/Q8EhZs3');
 </script>
 <style>
 *{box-sizing:border-box}[hidden],.app .w,.web .a{display:none!important}
-body{margin:0;min-height:100svh;background:#ffd257;color:#10231b;font:700 17px/1.7 "Hiragino Sans","Noto Sans JP",sans-serif;word-break:auto-phrase}
-main{max-width:480px;margin:auto;min-height:100svh;padding:14px 22px calc(26px + env(safe-area-inset-bottom));display:flex;flex-direction:column}
-h1,h2,p,ol{margin:0}
-.up{align-self:flex-end;width:92px;height:104px;margin-right:2px}
-@media(prefers-reduced-motion:no-preference){.up{animation:b 1s ease-in-out infinite alternate}}@keyframes b{to{transform:translate(5px,-9px)}}
-h1{font-weight:900;font-size:clamp(33px,10vw,46px);line-height:1.25;letter-spacing:-.03em}
-ol{list-style:none;padding:0;margin-top:24px;display:grid;gap:10px;counter-reset:n}
-li{counter-increment:n;background:#fff;border-radius:18px;padding:15px 18px 15px 62px;position:relative;font-size:19px;line-height:1.5}
-li::before{content:counter(n);position:absolute;left:15px;top:13px;width:34px;height:34px;border-radius:50%;background:#10231b;color:#fff;display:grid;place-items:center;font-size:18px}
-.after{margin-top:16px}
-.id{margin-top:auto;padding-top:26px;font-size:15px}
-.id b{font-size:20px;user-select:all;-webkit-user-select:all}
-button,.go{display:grid;place-items:center;width:100%;min-height:54px;margin-top:8px;border:0;border-radius:27px;background:#10231b;color:#fff;font-family:inherit;font-size:17px;font-weight:800;text-decoration:none;cursor:pointer}
-.go{background:#06c755;color:#04210f;min-height:62px;border-radius:31px;margin-top:22px;font-size:19px}
-button:focus-visible,.go:focus-visible{outline:4px solid #1d54a6;outline-offset:2px}
-.w{margin:auto 0}
+body{margin:0;background:#ffd257;color:#10231b;font:700 17px/1.6 "Hiragino Sans","Noto Sans JP",sans-serif;word-break:auto-phrase;text-align:center}
+main{max-width:480px;margin:auto;min-height:100svh;padding:24px 22px;display:grid;align-content:center;position:relative}
+h1,p{margin:0}h1{font-weight:900;font-size:clamp(33px,10vw,46px);line-height:1.25;letter-spacing:-.03em}
+.go{display:grid;place-items:center;min-height:76px;margin-top:26px;border-radius:38px;background:#06c755;color:#04210f;font-size:23px;font-weight:900;text-decoration:none}
+.go:active{transform:translateY(2px)}.go:focus-visible{outline:4px solid #1d54a6;outline-offset:3px}
+.no{margin-top:22px;font-size:20px;line-height:1.5}
+.up{position:absolute;right:18px;top:14px;width:92px;height:104px}
 </style>
 </head>
 <body>
 <main>
-  <svg class="up a" viewBox="0 0 92 104" fill="none" stroke="#d6332c" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 94C44 88 72 62 74 16M50 34l24-24 12 30"/></svg>
   <div class="a">
-    <h1>ブラウザで開くと、事前登録できます</h1>
-    <ol><li>右上の「…」か共有マークを押す</li><li>「ブラウザで開く」を選ぶ</li></ol>
-    <p class="after">あとは自動でLINEに進みます。</p>
+    <h1>名門ビルダー<br>事前登録</h1>
+    <a class="go" id="open" href="#">ブラウザで開く</a>
+    <div id="no" role="status" hidden>
+      <svg class="up" viewBox="0 0 92 104" fill="none" stroke="#d6332c" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 94C44 88 72 62 74 16M50 34l24-24 12 30"/></svg>
+      <p class="no">右上の「…」から<br>「ブラウザで開く」を選んでください</p>
+    </div>
   </div>
-  <div class="id a"><p>開けないときは、LINEでIDを検索してください。<br><b id="lid">@371fhzqs</b></p><button type="button" id="copy">IDをコピー</button></div>
-  <div class="w"><h1>LINEに進みます</h1><p class="after">自動で進まないときは、下のボタンを押してください。</p><a class="go" href="https://lin.ee/Q8EhZs3">公式LINEで事前登録</a></div>
+  <div class="w"><h1>LINEに進みます</h1><a class="go" href="https://lin.ee/Q8EhZs3">公式LINEで事前登録</a></div>
 </main>
 <script>
-document.getElementById('copy').onclick = async (e) => {
-  const b = e.currentTarget, id = document.getElementById('lid'); let ok = false;
-  try { await navigator.clipboard.writeText(id.textContent); ok = true; } catch { getSelection().selectAllChildren(id); try { ok = document.execCommand('copy'); } catch {} }
-  b.textContent = ok ? 'コピーしました' : 'IDを長押ししてコピーしてください';
+// アプリの外のブラウザで、このページを開き直す。アプリ側に止められたときだけ手順を出す
+document.getElementById('open').onclick = (e) => {
+  e.preventDefault();
+  const rest = location.host + location.pathname;
+  setTimeout(() => { if (!document.hidden) document.getElementById('no').hidden = false; }, 1500);
+  location.href = /Android/i.test(navigator.userAgent)
+    ? `intent://${rest}#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;end`
+    : `x-safari-https://${rest}`;
 };
 </script>
 </body>
