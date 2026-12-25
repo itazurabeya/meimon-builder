@@ -135,6 +135,12 @@ a.line:hover{background:#2bd670}a.line:active{transform:translateY(2px)}.line:fo
 </div></section>
 </main>
 <footer>名門ビルダー　画面と内容は開発中のもので、変わることがあります。</footer>
-<div class="bar"><p class="line soon"><span>公式LINEは準備中です<small>詳しい情報と配信日をお知らせします</small></span></p></div>
+<div class="bar"><a class="line" href="https://lin.ee/Q8EhZs3"><span>公式LINEで事前登録<small>詳しい情報と配信日が届きます</small></span></a></div>
+<!--APP-->
+<script>
+// TikTokなどのアプリ内ではLINEを開けないので、開き方を案内する専用ページへ送る
+if (/BytedanceWebview|musical_ly|TikTok|trill|Instagram|FBAN|FBAV/i.test(navigator.userAgent)) document.querySelector('a.line').href = 'line/';
+</script>
+<!--/APP-->
 </body>
 </html>
